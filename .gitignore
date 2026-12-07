@@ -1,0 +1,16 @@
+# Game files are copyrighted: never commit them.
+Hitman-Contracts/
+build/
+re/ghidra/
+re/*.snapshot
+test-output/
+# The Windows SDK / CRT cache (xwin): Microsoft's files, never commit them.
+.xwin-cache/
+# The local build toolchain (tools/setup-toolchain.sh); `rm -rf .toolchain` removes it.
+.toolchain
+# Local tooling, not project sources.
+.claude/
+.DS_Store
+__pycache__/
+# Release packages are built artifacts, not sources.
+dist/
