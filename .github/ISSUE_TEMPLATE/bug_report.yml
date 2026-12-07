@@ -1,0 +1,76 @@
+name: Bug report
+description: Something does not work as it should with ReContracts.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not attach game files. ReContracts only supports the **GOG build** of
+        Hitman: Contracts (29 April 2004); with another build the mod stays off.
+  - type: input
+    id: version
+    attributes:
+      label: ReContracts version
+      description: The `VERSION` file in the package, or the release you downloaded.
+      placeholder: 0.4.0-beta.1
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows 11
+        - Windows 10
+        - Steam Deck (Proton)
+        - Other Linux (Proton / Wine)
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and driver version
+      placeholder: e.g. AMD Radeon 780M, driver 32.0.x / NVIDIA RTX 3070, 566.x
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: Display resolution and refresh rate
+      placeholder: e.g. 1920x1080 at 120 Hz
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Where in the game (level, menu), and since when (did it work with an earlier version, or without the mod?).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the game with ...
+        2. Load C01-2 ...
+        3. ...
+  - type: textarea
+    id: ini
+    attributes:
+      label: ReContracts.ini
+      description: The file next to HitmanContracts.exe (or "none").
+      render: ini
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: ReContracts.log
+      description: The file next to HitmanContracts.exe after the problem happened. Attach it, or paste it here.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots (F12 saves one), the game's error.log, the crash dump (ReContracts-<date>-<time>.dmp next to the game) if it crashed.

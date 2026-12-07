@@ -76,6 +76,7 @@ with the package's.
 - [docs/HOOK_INVENTORY.md](docs/HOOK_INVENTORY.md): every place the mod hooks or patches the game.
 - [CHANGELOG.md](CHANGELOG.md), [docs/ROADMAP.md](docs/ROADMAP.md): releases and what is next.
 - [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md), `packaging/`: how a release is made.
+- [CONTRIBUTING.md](CONTRIBUTING.md): bug reports, the ground rules for changes, building and testing.
 
 ## Licence and legal
 

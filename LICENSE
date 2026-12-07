@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This licence covers the source code and documentation of ReContracts. Third-party
-components keep their own licences: see THIRD_PARTY_NOTICES.md and licenses/.
-
-ReContracts contains no files of Hitman: Contracts. It is not affiliated with or
-endorsed by IO Interactive, Eidos, Square Enix or GOG. "Hitman" is a trademark of
-its owner and is used here only to name the game the mod works with.

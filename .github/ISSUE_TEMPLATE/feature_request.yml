@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea for ReContracts.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: What should the mod do, and where in the game does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What does it improve, and how do you work around it today?
+  - type: markdown
+    attributes:
+      value: |
+        ReContracts keeps every feature opt-in through `ReContracts.ini`, with the original behaviour as the default,
+        and ships no game files or assets.

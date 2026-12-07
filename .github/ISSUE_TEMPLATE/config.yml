@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue or a request from a rights holder
+    url: https://github.com/bassobr/ReContracts/security/advisories/new
+    about: Report it privately (see SECURITY.md and docs/LEGAL.md), not in a public issue.
+  - name: Installation help
+    url: https://github.com/bassobr/ReContracts/blob/main/INSTALL.md
+    about: Installation, settings, Steam Deck and troubleshooting.
