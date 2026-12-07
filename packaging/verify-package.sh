@@ -1,11 +1,11 @@
 #!/bin/sh
 # Verifies a package produced by packaging/package.sh: contents, checksums, licences and absence of game files.
-# Usage: packaging/verify-package.sh [dist/ReContracts-<version>.zip]
+# Usage: packaging/verify-package.sh [dist/ReContracts-v<version>-win32.zip]
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VERSION=$(tr -d '[:space:]' < "$ROOT/VERSION")
-NAME="ReContracts-$VERSION"
+NAME="ReContracts-v$VERSION-win32"
 ZIP=${1:-"$ROOT/dist/$NAME.zip"}
 [ -f "$ZIP" ] || { echo "verify-package.sh: no package at $ZIP" >&2; exit 1; }
 

@@ -1,0 +1,13 @@
+# GitHub Actions (SHA-pinned); regular updates grouped weekly. The CMake dependencies (SDL3, MinHook, DSOAL,
+# OpenAL Soft) are pinned by URL and SHA-256 in CMakeLists.txt, the toolchain by version and checksum in
+# tools/setup-toolchain.sh; both are updated by hand.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns:
+          - "*"

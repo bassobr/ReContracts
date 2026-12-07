@@ -36,7 +36,7 @@ as the original.
 
 ## Install
 
-Download `ReContracts-<version>.zip` from the [releases](../../releases) and follow [INSTALL.md](INSTALL.md). In
+Download `ReContracts-v<version>-win32.zip` from the [releases](../../releases) and follow [INSTALL.md](INSTALL.md). In
 short:
 
 - **Windows:** unpack, then `powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -GameDir "C:\GOG Games\Hitman Contracts"`.
@@ -45,7 +45,8 @@ short:
 
 The binaries are **not code-signed**. Windows SmartScreen may warn when you first start `ReContractsSettings.exe` or
 `ReContractsConfig.exe` ("Windows protected your PC" - *More info* -> *Run anyway*). Each release lists the SHA-256
-of its files (`SHA256SUMS` in the package) so you can check what you downloaded.
+of its files (`SHA256SUMS`), and from 0.4.1 on the zip carries a build provenance attestation
+(`gh attestation verify ReContracts-v<version>-win32.zip -R bassobr/ReContracts`) - see [SECURITY.md](SECURITY.md).
 
 Settings: `ReContractsSettings.exe` next to the game, the in-game overlay, or `ReContracts.ini` by hand - every key
 is described in [docs/MODERN.md](docs/MODERN.md). Known limitations: [CHANGELOG.md](CHANGELOG.md).
@@ -61,7 +62,7 @@ tools/setup-toolchain.sh          # once
 . .toolchain/env.sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=cmake/clang-cl-xwin-x86.cmake
 cmake --build build
-packaging/package.sh              # dist/ReContracts-<version>.zip
+packaging/package.sh              # dist/ReContracts-v<version>-win32.zip
 ```
 
 The build also makes `build/tests/dinput8.dll`, the mod with the features' self-tests (`src/modern/*_selftest.cpp`).

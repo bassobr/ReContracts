@@ -1,12 +1,12 @@
 #!/bin/sh
-# Builds dist/ReContracts-<version>.zip from build/ and the tracked release files: the mod DLL and
+# Builds dist/ReContracts-v<version>-win32.zip from build/ and the tracked release files: the mod DLL and
 # what goes beside it. Never copies game files.
 # Usage: packaging/package.sh [--allow-dirty]
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VERSION=$(tr -d '[:space:]' < "$ROOT/VERSION")
-NAME="ReContracts-$VERSION"
+NAME="ReContracts-v$VERSION-win32"
 OUT="$ROOT/dist/$NAME"
 ZIP="$ROOT/dist/$NAME.zip"
 

@@ -23,7 +23,7 @@ Use this before every release.
 ## 2. Package
 
 - [ ] `packaging/package.sh` on a clean tree; output in `dist/`.
-- [ ] `packaging/verify-package.sh dist/ReContracts-<version>.zip` passes.
+- [ ] `packaging/verify-package.sh dist/ReContracts-v<version>-win32.zip` passes.
 - [ ] Package contains:
   - `dinput8.dll`, `ReContractsSettings.exe`, `ReContractsConfig.exe`, `ReContracts.ini`, `install-windows.ps1`,
     `install-deck.sh`,
@@ -59,7 +59,8 @@ Use this before every release.
 - [ ] Release notes include known limitations and the exact supported GOG build.
 - [ ] Download page/README states: no game files; bring your own copy; not affiliated.
 - [ ] `VERSION`, tag and package name agree.
-- [ ] Draft release created and reviewed (package zip, LGPL source archives, notes from `CHANGELOG.md`), then published.
+- [ ] Tag `v<VERSION>` pushed; the Release workflow created the release (zip, LGPL sources, `SHA256SUMS`, provenance
+  attestation, notes from `CHANGELOG.md`); the release page reviewed.
 
 ## 5. Post-release
 

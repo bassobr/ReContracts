@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  # CI has no game files and never gets any; the mod builds and packages without them. The build is the documented
+  # one (README: "Build from source"): clang-cl cross-compiling 32-bit Windows on macOS (Apple silicon) with the
+  # repository's own toolchain (tools/setup-toolchain.sh: pinned LLVM / CMake / Ninja with checksums, glslc and xwin
+  # built from pinned sources, the Windows SDK / CRT through xwin), cached per version of that script. The self-tests
+  # need the game and run on a device (tools/selftests.sh), not here.
+  build-test:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: No game files in the repository
+        run: |
+          if git ls-files | grep -iE '(^|/)(Scenes|Movies|Assets)/|\.(gms|whd|wav|tex|snd|anm|bik|blap)$|(^|/)HitmanContracts\.(exe|ini)$'; then
+            echo "game files or files derived from the game are tracked" >&2; exit 1
+          fi
+      - name: Cache the toolchain
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .toolchain
+          key: toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/setup-toolchain.sh') }}
+      - name: Toolchain (pinned, checksums verified)
+        run: |
+          sh tools/setup-toolchain.sh
+          rm -rf .toolchain/downloads .toolchain/xwin-cache  # (not needed once set up; keeps the cache small)
+      - name: Build the mod, its tools and the test build
+        run: |
+          . .toolchain/env.sh
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=cmake/clang-cl-xwin-x86.cmake
+          cmake --build build
+      - name: Package and verify (no game files, licences, checksums)
+        run: |
+          sh packaging/package.sh
+          sh packaging/verify-package.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-zip-unsigned
+          path: dist/ReContracts-v*-win32.zip

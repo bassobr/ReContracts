@@ -1,0 +1,105 @@
+name: Release
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # A release is the mod package (dinput8.dll, the DSOAL / OpenAL Soft DLLs, the settings and configuration tools,
+  # the installers, the documentation and licences) plus the complete source of the two LGPL DLLs. Never anything of
+  # the game: there are no game files here, and packaging/verify-package.sh and the check below refuse them.
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          V=$(tr -d '[:space:]' < VERSION)
+          if [ "v$V" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match VERSION $V" >&2; exit 1
+          fi
+      - name: Cache the toolchain
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .toolchain
+          key: toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/setup-toolchain.sh') }}
+      - name: Toolchain (pinned, checksums verified)
+        run: |
+          sh tools/setup-toolchain.sh
+          rm -rf .toolchain/downloads .toolchain/xwin-cache
+      - name: Build the mod and its tools
+        run: |
+          . .toolchain/env.sh
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=cmake/clang-cl-xwin-x86.cmake
+          cmake --build build
+      - name: Package, verify, LGPL sources, checksums
+        run: |
+          sh packaging/package.sh
+          sh packaging/verify-package.sh
+          sh packaging/lgpl-sources.sh
+          cd dist
+          shasum -a 256 ReContracts-v*-win32.zip dsoal-*-source.tar.gz openal-soft-*-source.tar.gz OpenAL-Soft-patch.cmake > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            dist/ReContracts-v*-win32.zip
+            dist/*-source.tar.gz
+            dist/OpenAL-Soft-patch.cmake
+            dist/SHA256SUMS
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+      # the patch notes come from CHANGELOG.md
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: repo
+          persist-credentials: false
+          sparse-checkout: |
+            CHANGELOG.md
+            tools/release_notes.sh
+          sparse-checkout-cone-mode: false
+      - name: Check the package
+        run: |
+          sha256sum -c SHA256SUMS
+          ZIP="ReContracts-${GITHUB_REF_NAME}-win32.zip"
+          for f in dinput8.dll dsoal.dll dsoal-aldrv.dll ReContractsSettings.exe ReContractsConfig.exe ReContracts.ini \
+                   install-windows.ps1 install-deck.sh INSTALL.md LICENSE THIRD_PARTY_NOTICES.md licenses/DSOAL-LGPL-2.1.txt \
+                   licenses/OpenAL-Soft-LGPL-2.0.txt; do
+            unzip -Z1 "$ZIP" | grep -qx "[^/]*/$f" || { echo "missing $f" >&2; exit 1; }
+          done
+          # the game and its data are never in a release
+          if unzip -Z1 "$ZIP" | grep -iE '(^|/)(HitmanContracts\.exe|Scenes/|Movies/|Assets/)|\.(gms|whd|wav|tex|snd|anm|bik|blap)$'; then
+            echo "game files in the package" >&2; exit 1
+          fi
+      # Keyless build provenance (Sigstore): gh attestation verify <zip> -R bassobr/ReContracts
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ReContracts-v*-win32.zip
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # patch notes: the version's CHANGELOG.md section (no release without one), then GitHub's own list
+          (cd repo && sh tools/release_notes.sh "${GITHUB_REF_NAME#v}") > notes.md
+          if ! grep -q '^- ' notes.md; then echo "CHANGELOG.md has no section for ${GITHUB_REF_NAME#v}" >&2; exit 1; fi
+          PRERELEASE=; case "$GITHUB_REF_NAME" in *-*) PRERELEASE=--prerelease ;; esac  # (v0.5.0-beta.1: a pre-release)
+          gh release create "${GITHUB_REF_NAME}" ReContracts-*-win32.zip *-source.tar.gz OpenAL-Soft-patch.cmake SHA256SUMS \
+            --repo "${GITHUB_REPOSITORY}" --title "${GITHUB_REF_NAME}" --notes-file notes.md --generate-notes $PRERELEASE
