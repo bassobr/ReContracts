@@ -30,7 +30,8 @@ as the original.
 ## Requirements
 
 - Hitman: Contracts, **GOG build** of 29 April 2004. The mod checks the build at start; with another one it stays off
-  and the game runs unchanged.
+  and the game runs unchanged. **The Steam release is not supported:** it is a later build (December 2013) with all of
+  the game's code in other places.
 - Windows 10/11, or a Steam Deck / Linux with Proton 10. A Vulkan-capable GPU is recommended; without Vulkan the mod
   falls back to the game's original Direct3D 8 path.
 

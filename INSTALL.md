@@ -7,7 +7,9 @@ folder. It contains **no game files** and changes none of them; you need your ow
 
 - Windows 10/11 (64-bit; the game is 32-bit) or a Steam Deck / Linux with Proton.
 - The **GOG build** of Hitman: Contracts from 29 April 2004. The mod checks it at start (timestamp `0x4091141b`, image
-  size `0x4c4000`); with another build it stays off and the game runs unchanged.
+  size `0x4c4000`); with another build it stays off and the game runs unchanged. The Steam release (app 247430) is
+  such another build - a rebuild of December 2013 (timestamp `0x52b2d458`) with all of the game's code at other
+  addresses - and is not supported; the installers warn when they find it and prefer a GOG installation.
 - A Vulkan-capable GPU and driver is recommended; the default `Renderer=Auto` falls back to the original D3D8 path and
   logs it if Vulkan is unavailable.
 

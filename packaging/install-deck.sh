@@ -25,10 +25,20 @@ fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
 run() { if [ "$DRY" = 1 ]; then say "would: $*"; else "$@"; fi; }
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+# The PE timestamp of an executable as 8 hex digits (the supported GOG build: 4091141b; the Steam release of 2013 is
+# another build, which the mod does not support and leaves alone).
+pe_stamp() {
+    off=$(od -An -tu4 -j 60 -N 4 "$1" 2>/dev/null | tr -d ' ')
+    [ -n "$off" ] && od -An -tx4 -j $((off + 8)) -N 4 "$1" 2>/dev/null | tr -d ' '
+}
+SUPPORTED=4091141b
 if [ -z "$GAME_DIR" ]; then
-    for candidate in "$HOME/.local/share/Steam/steamapps/common/Hitman Contracts" "$HOME/Games/HitmanContracts" \
-                     "$HOME/Games/Hitman-Contracts"; do
-        if [ -f "$candidate/HitmanContracts.exe" ]; then GAME_DIR=$candidate; break; fi
+    # (the first folder with the supported build; else the first with any HitmanContracts.exe, warned about below)
+    for candidate in "$HOME/Games/HitmanContracts" "$HOME/Games/Hitman-Contracts" \
+                     "$HOME/.local/share/Steam/steamapps/common/Hitman Contracts"; do
+        [ -f "$candidate/HitmanContracts.exe" ] || continue
+        if [ "$(pe_stamp "$candidate/HitmanContracts.exe")" = "$SUPPORTED" ]; then GAME_DIR=$candidate; break; fi
+        [ -n "$GAME_DIR" ] || GAME_DIR=$candidate
     done
 fi
 [ -n "$GAME_DIR" ] || fail "HitmanContracts.exe not found; pass --game-dir DIR."
@@ -46,6 +56,12 @@ fi
 
 for file in $FILES; do [ -f "$SCRIPT_DIR/$file" ] || fail "$file missing beside the installer - unpack the whole package."; done
 say "game: $GAME_DIR"
+stamp=$(pe_stamp "$GAME_DIR/HitmanContracts.exe")
+if [ "$stamp" != "$SUPPORTED" ]; then
+    say "WARNING: this HitmanContracts.exe (PE timestamp 0x$stamp) is not the supported GOG build (0x$SUPPORTED)."
+    say "         The mod stays off with it and the game runs unchanged. The Steam release is another build and is"
+    say "         not supported; pass --game-dir with the GOG installation."
+fi
 # An installed ReContracts (its dinput8.dll names itself in the log line "ReContracts mod: ..."): an update, the old
 # files are replaced, not kept. Otherwise a file of another mod (a foreign dinput8.dll) is kept once, for --uninstall;
 # ReContracts*.exe are always ours.

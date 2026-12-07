@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (not released)
+
+- **Steam release:** checked against the Steam version of Hitman: Contracts (app 247430). It is a later build
+  (December 2013) with all of the game's code at other addresses, so the mod stays off with it, as designed - the
+  game runs unchanged, `ReContracts.log` says so. The installers no longer pick it by mistake: without a game folder
+  given they prefer an installation with the supported GOG build (the Steam Deck installer looked in Steam's folder
+  first), and they warn when the chosen one is another build.
+
 ## 1.0.0 (2026-12-07)
 
 The first stable release: the fixes of a code review of every source file, and releases built, checked and attested
