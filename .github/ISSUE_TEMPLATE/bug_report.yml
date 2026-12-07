@@ -65,8 +65,7 @@ body:
     id: log
     attributes:
       label: ReContracts.log
-      description: The file next to HitmanContracts.exe after the problem happened. Attach it, or paste it here.
-      render: text
+      description: The file next to HitmanContracts.exe after the problem happened - drag it in here, or paste it (in a ``` block).
     validations:
       required: true
   - type: textarea

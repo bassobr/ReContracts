@@ -44,8 +44,10 @@ cp -R "$ROOT/licenses" "$OUT/licenses"
 sed "s/@VERSION@/$VERSION/g" "$ROOT/packaging/README.txt" > "$OUT/README.txt"
 
 # The package must never contain the game or extracted game data.
-forbidden=$(find "$OUT" \( -name 'HitmanContracts.exe' -o -name 'Assets' -o -name 'Scenes' -o -name 'Movies' \
-    -o -name '*.ZIP' -o -name '*.WHD' -o -name '*.GMS' -o -name '*.TEX' -o -name '*.SND' -o -name '*.ANM' \) -print)
+# (any case: the game's names and extensions, as in .github/workflows/ci.yml and release.yml)
+forbidden=$(find "$OUT" \( -iname 'HitmanContracts.exe' -o -iname 'HitmanContracts.ini' -o -iname 'Assets' -o -iname 'Scenes' \
+    -o -iname 'Movies' -o -iname '*.zip' -o -iname '*.whd' -o -iname '*.gms' -o -iname '*.tex' -o -iname '*.snd' \
+    -o -iname '*.anm' -o -iname '*.wav' -o -iname '*.bik' -o -iname '*.blap' \) -print)
 if [ -n "$forbidden" ]; then
     echo "package.sh: refusing to package game files:" >&2
     echo "$forbidden" >&2

@@ -79,7 +79,7 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
   target_compile_options(ReContractsModCore PUBLIC /clang:-fno-delete-null-pointer-checks /clang:-Wno-invalid-offsetof)
 endif()
 # Renderer=Vulkan: the GLSL under src/modern/shaders as SPIR-V words (glslc -mfmt=c), included as <name>.inc.
-find_program(GLSLC glslc HINTS ${CMAKE_SOURCE_DIR}/.toolchain/bin /opt/homebrew/bin"$ENV{ProgramFiles}/shaderc/bin" "$ENV{VULKAN_SDK}/Bin" REQUIRED)
+find_program(GLSLC glslc HINTS ${CMAKE_SOURCE_DIR}/.toolchain/bin /opt/homebrew/bin "$ENV{ProgramFiles}/shaderc/bin" "$ENV{VULKAN_SDK}/Bin" REQUIRED)
 file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/shaders)
 file(GLOB SHADER_SOURCES CONFIGURE_DEPENDS src/modern/shaders/*.vert src/modern/shaders/*.frag)
 foreach(shader ${SHADER_SOURCES})

@@ -26,8 +26,10 @@ done
 
 [ "$(tr -d '[:space:]' < "$PKG/VERSION")" = "$VERSION" ] || { echo "verify-package.sh: VERSION mismatch" >&2; exit 1; }
 
-forbidden=$(find "$PKG" \( -name 'HitmanContracts.exe' -o -name 'Assets' -o -name 'Scenes' -o -name 'Movies' \
-    -o -name '*.ZIP' -o -name '*.WHD' -o -name '*.GMS' -o -name '*.TEX' -o -name '*.SND' -o -name '*.ANM' \) -print)
+# (any case: the game's names and extensions, as in .github/workflows/ci.yml and release.yml)
+forbidden=$(find "$PKG" \( -iname 'HitmanContracts.exe' -o -iname 'HitmanContracts.ini' -o -iname 'Assets' -o -iname 'Scenes' \
+    -o -iname 'Movies' -o -iname '*.zip' -o -iname '*.whd' -o -iname '*.gms' -o -iname '*.tex' -o -iname '*.snd' \
+    -o -iname '*.anm' -o -iname '*.wav' -o -iname '*.bik' -o -iname '*.blap' \) -print)
 if [ -n "$forbidden" ]; then
     echo "verify-package.sh: game files found:" >&2
     echo "$forbidden" >&2

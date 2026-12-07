@@ -29,8 +29,9 @@ git push origin v$VERSION
 
 The workflow checks that the tag matches `VERSION`, builds with the pinned toolchain, packages and verifies,
 fetches the LGPL sources (`packaging/lgpl-sources.sh`), writes `SHA256SUMS` over the release files, attests the
-zip's build provenance and creates the release with the notes from `tools/release_notes.sh` (the version's
+zip's build provenance and creates a **draft** release with the notes from `tools/release_notes.sh` (the version's
 CHANGELOG.md section, install and verify instructions). A version with a suffix (`0.5.0-beta.1`) becomes a
-pre-release. Release tags are protected: a published tag cannot be moved or deleted.
+pre-release. Review the draft on GitHub, then publish it: `gh release edit v$VERSION --draft=false`. Release tags
+are protected: a pushed tag cannot be moved or deleted.
 
 `packaging/package.sh`, `packaging/verify-package.sh` and `packaging/lgpl-sources.sh` also run locally.

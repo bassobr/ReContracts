@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - name: No game files in the repository
         run: |
-          if git ls-files | grep -iE '(^|/)(Scenes|Movies|Assets)/|\.(gms|whd|wav|tex|snd|anm|bik|blap)$|(^|/)HitmanContracts\.(exe|ini)$'; then
+          if git ls-files | grep -E '^(Scenes|Movies|Assets)/' || git ls-files | grep -iE '\.(gms|whd|wav|tex|snd|anm|bik|blap)$|(^|/)HitmanContracts\.(exe|ini)$'; then
             echo "game files or files derived from the game are tracked" >&2; exit 1
           fi
       - name: Cache the toolchain

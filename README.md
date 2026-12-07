@@ -45,7 +45,8 @@ short:
 
 The binaries are **not code-signed**. Windows SmartScreen may warn when you first start `ReContractsSettings.exe` or
 `ReContractsConfig.exe` ("Windows protected your PC" - *More info* -> *Run anyway*). Each release lists the SHA-256
-of its files (`SHA256SUMS`), and from 0.4.1 on the zip carries a build provenance attestation
+of its files (`SHA256SUMS`), and from 1.0.0 on (the first release built by the release workflow) the zip carries a build
+provenance attestation
 (`gh attestation verify ReContracts-v<version>-win32.zip -R bassobr/ReContracts`) - see [SECURITY.md](SECURITY.md).
 
 Settings: `ReContractsSettings.exe` next to the game, the in-game overlay, or `ReContracts.ini` by hand - every key

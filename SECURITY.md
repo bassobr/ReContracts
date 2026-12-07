@@ -29,8 +29,9 @@ Only the latest release and `main` are supported. There is no warranty; see `LIC
 
 ## Verifying a download
 
-Every release lists `SHA256SUMS` of its files, and the zip carries a build provenance attestation from the release
-workflow:
+From 1.0.0 on - the first release built by the release workflow - every release lists `SHA256SUMS` of its files and
+the zip carries a build provenance attestation (0.4.0-beta.1 was packaged by hand: its `SHA256SUMS` lists the files
+inside the zip, and it has no attestation):
 
 ```sh
 sha256sum -c SHA256SUMS
