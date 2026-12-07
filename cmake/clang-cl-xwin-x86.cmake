@@ -35,3 +35,6 @@ set(CMAKE_SHARED_LINKER_FLAGS_INIT "${_lib}")
 set(CMAKE_EXE_LINKER_FLAGS_INIT "${_lib}")
 
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+# pkg-config describes the build host's libraries (macOS, Homebrew), never the Windows target's: none are found.
+set(ENV{PKG_CONFIG_LIBDIR} "${CMAKE_CURRENT_LIST_DIR}/no-pkgconfig")
+set(ENV{PKG_CONFIG_PATH} "")

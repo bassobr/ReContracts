@@ -18,6 +18,8 @@ set(SDL_STATIC ON CACHE BOOL "" FORCE)
 set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
 set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(SDL_TESTS OFF CACHE BOOL "" FORCE)
+# (Windows HIDAPI needs no libusb; a build host's own libusb - Homebrew on CI - must not be picked up)
+set(SDL_HIDAPI_LIBUSB OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(SDL3)
 
 # Audio=OpenAL (src/modern/audio.cpp): DSOAL (DirectSound on OpenAL, LGPL 2.1) and OpenAL Soft (LGPL 2, its EAX
