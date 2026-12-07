@@ -240,6 +240,11 @@ uint8_t* Core::StreamSpace(uint32_t size, uint32_t* offset) {
     return mapped + at;
 }
 
+void Core::ReserveStream(uint32_t size) {
+    uint32_t at = (streamUsed + 15) & ~15u;
+    if (at + size + 32 > kTransferSize - uploadUsed) Submit(true);  // (+32: the alignment of the streams after the first)
+}
+
 uint32_t Core::Stream(const void* data, uint32_t size) {
     uint32_t offset = 0;
     if (uint8_t* p = StreamSpace(size, &offset)) memcpy(p, data, size);

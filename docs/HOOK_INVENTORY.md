@@ -96,7 +96,7 @@ depth quad set to 0.9999 and the depth of field's screen quad depth-tested (see 
 | 27 | `ZDrawBase::WithinDetailRange` `0x6b81a0` | `ShadowDistanceScale` | 1000 × s | Gate |
 | 28 | `ZRenderD3D::SetProjectedLight` `0x5ea350` | `ShadowDistanceScale` | fade range × s | Gate |
 | 29 | `ZRenderD3D::CreateResources` `0x5e4400` | `ShadowMapSize` | shadow maps 128 → N | Patch: `push 0x80` (imm32) at `0x5e4774`, `0x5e4779` |
-| 30 | `D3DTextures::Register` `0x5ef390` | `TextureOverride` | a colour texture replaced from a PNG/TGA/BMP before the game's conversion | Before (answer and skip when replaced) |
+| 30 | `D3DTextures::Register` `0x5ef390`, `D3DTextures::Clear` `0x5ee8f0` | `TextureOverride` | a colour texture replaced from a PNG/TGA/BMP before the game's conversion; Clear (every record released, each scene load) takes the overrides out of `TextureOverrideBudgetMB` | Before (answer and skip when replaced); After |
 | 43 | `ZPostFilterD3D::Render` `0x5dcb20`, `DrawScreenQuad2` `0x5dbb30` (called only by `ZPass` mode 1) | `WeaponDepthFix` | the overlay's depth quad 0.95 → 0.9999; the depth of field's quad at 0.9998 with ZFUNC LESSEQUAL, so the first-person objects stay sharp | Patch: `push 0x3f733333` (imm32) at `0x5dcfc1`, `0x5ddbc5` (not the target copy at `0x5dd6d0`); Gate on `DrawScreenQuad2` (on: an overlay was drawn after the scene) |
 
 ### Input, gamepad, rumble

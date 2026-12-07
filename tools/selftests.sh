@@ -21,10 +21,11 @@ parse() {
 parse "$@"
 if [ -z "$DECK" ] && [ -z "$RECONTRACTS_DEVICE_LOCK" ]; then exec "$ROOT/tools/ondevice.sh" "$ROOT/tools/selftests.sh" "$@"; fi
 OUT="${RECONTRACTS_OUT:-$ROOT/test-output${DECK:+/deck}}"
+mkdir -p "$OUT"
 [ -f "$ROOT/build/tests/dinput8.dll" ] || { echo "build/tests/dinput8.dll missing: cmake --build build" >&2; exit 1; }
 INI=$ROOT/packaging/ReContracts.ini
 if [ -n "$DECK" ]; then
-  mkdir -p "$OUT" && INI=$OUT/ReContracts-deck.ini
+  INI=$OUT/ReContracts-deck.ini
   sed -e 's/^Upscaler=.*/Upscaler=cas/' -e 's/^Sharpness=.*/Sharpness=30/' "$ROOT/packaging/ReContracts.ini" > "$INI"
 else
   # (the flag file the runner looks for next to HitmanContracts.exe; no skip list - deck.sh --selftest sets its own)

@@ -60,14 +60,20 @@ void __fastcall ApplyWindowMode(uint8_t* renderer, void*, const char* title) {
         Log("display: borderless window %ld,%ld %ldx%ld, topmost %d", area.left, area.top, area.right - area.left,
             area.bottom - area.top, exStyle == WS_EX_TOPMOST ? 1 : 0);
     } else {
-        if (fullScreen) area = {0, 0, field(0x71), field(0x75)};
-        if (fullScreen && onChosen) OffsetRect(&area, chosen.rcMonitor.left, chosen.rcMonitor.top);
-        else area = {field(0x89), field(0x8d), field(0x71) + field(0x89), field(0x75) + field(0x8d)};
+        if (fullScreen) {
+            area = {0, 0, field(0x71), field(0x75)};
+            if (onChosen) OffsetRect(&area, chosen.rcMonitor.left, chosen.rcMonitor.top);
+        } else {
+            area = {field(0x89), field(0x8d), field(0x71) + field(0x89), field(0x75) + field(0x8d)};
+        }
         AdjustWindowRectEx(&area, style, FALSE, exStyle);
     }
     SetWindowLongA(window, GWL_STYLE, style);
     SetWindowLongA(window, GWL_EXSTYLE, exStyle);
     MoveWindow(window, area.left, area.top, area.right - area.left, area.bottom - area.top, TRUE);
+    // (WS_EX_TOPMOST only changes through SetWindowPos; SetWindowLong leaves it as it was)
+    SetWindowPos(window, exStyle & WS_EX_TOPMOST ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0,
+                 SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
     GetClientRect(window, &area);
     if (fullScreen || borderless) CallVirtual<void>(renderer, 55, field(0x71), field(0x75));
     else CallVirtual<void>(renderer, 55, area.right - area.left, area.bottom - area.top);

@@ -51,6 +51,13 @@ void __fastcall Register(uint8_t* textures, void*, ZBitmap* bitmap, RenderTextur
     if (ApplyTextureOverride(bitmap, name, record, device)) return;
     g_register(textures, bitmap, record);
 }
+// D3DTextures::Clear 0x5ee8f0 (vf3: every record released - each scene load, the end): the overrides among its 0x800
+// records (0x44 bytes from +4) leave the TextureOverrideBudgetMB count.
+void(__thiscall* g_clearTextures)(void*);
+void __fastcall ClearTextures(uint8_t* textures, void*) {
+    g_clearTextures(textures);
+    TextureOverridesReleased(textures + 4, textures + 4 + 0x800 * 0x44);
+}
 
 // #43 WeaponDepthFix. With the post filter's shaders (PostFilterLOD 2) the depth of field (ZPostFilterD3D::ZPass 0x5df3f0,
 // mode 1) lays the blurred frame over the sharp one by a depth texture the scene was drawn into at the frame's start -
@@ -146,7 +153,10 @@ void AddGraphicsHooks() {
         PatchOperand(0x5ea8f6, 0x2d, 0x71290c, &g_shadowRange, "ShadowDistanceScale (SetProjectedLight range)");
         PatchOperand(0x5ea8fc, 0x0d, 0x72b3fc, &g_lightFade, "ShadowDistanceScale (SetProjectedLight fade)");
     }
-    if (ModernSetting("TextureOverride", 0)) AddHook(0x5ef390, &Register, &g_register, "D3DTextures::Register");
+    if (ModernSetting("TextureOverride", 0)) {
+        AddHook(0x5ef390, &Register, &g_register, "D3DTextures::Register");
+        AddHook(0x5ee8f0, &ClearTextures, &g_clearTextures, "D3DTextures::Clear");
+    }
     // #43 WeaponDepthFix (above): both overlay depth quads at 0.9999 (the target copy's 0.95 at 0x5dd6d0, colour
     // 0xff000000, without depth test, stays) and the depth of field's quad depth-tested.
     if (ModernSetting("WeaponDepthFix", 0)) {

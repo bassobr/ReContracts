@@ -41,49 +41,49 @@ const Entry kEntries[] = {
     {"MSAA", Kind::Int, "0", 0, 8, "multisampling: 0, 2, 4 or 8", "restart"},
     {"Anisotropy", Kind::Int, "0", 0, 16, "anisotropic filtering 0..16", "restart"},
     {"VSync", Kind::Int, "-1", -1, 1, "-1 as the game asks, 0 off, 1 on", "restart"},
-    {"FpsLimit", Kind::Int, "0", 0, 1000, "frame cap; 0 off", "live"},
-    {"FovMode", Kind::Text, "original", 0, 0, "original or auto (Hor+)", "live"},
-    {"FovScale", Kind::Int, "100", 10, 300, "field of view percent with FovMode=auto", "live"},
-    {"HudScale", Kind::Text, "100", 0, 0, "percent or auto", "live"},
+    {"FpsLimit", Kind::Int, "0", 0, 1000, "frame cap; 0 off", "restart"},
+    {"FovMode", Kind::Text, "original", 0, 0, "original or auto (Hor+)", "restart"},
+    {"FovScale", Kind::Int, "100", 10, 300, "field of view percent with FovMode=auto", "restart"},
+    {"HudScale", Kind::Text, "100", 0, 0, "percent or auto", "restart"},
     {"MenuResolution", Kind::Text, "", 0, 0, "WxH offered by the graphics menu instead of the display mode", "restart"},
-    {"DrawDistanceScale", Kind::Text, "1.0", 0, 0, "main camera far plane and fog (0.1..10)", "live"},
-    {"LodDistanceScale", Kind::Text, "1.0", 0, 0, "LOD switch distances (0.1..10)", "live"},
-    {"ShadowDistanceScale", Kind::Text, "1.0", 0, 0, "shadow range (0.1..10)", "live"},
+    {"DrawDistanceScale", Kind::Text, "1.0", 0, 0, "main camera far plane and fog (0.1..10)", "restart"},
+    {"LodDistanceScale", Kind::Text, "1.0", 0, 0, "LOD switch distances (0.1..10)", "restart"},
+    {"ShadowDistanceScale", Kind::Text, "1.0", 0, 0, "shadow range (0.1..10)", "restart"},
     {"ShadowMapSize", Kind::Int, "128", 128, 2048, "shadow map size, power of two", "restart"},
-    {"MaxShadows", Kind::Int, "8", 1, 15, "shadow casters per frame", "live"},
+    {"MaxShadows", Kind::Int, "8", 1, 15, "shadow casters per frame", "restart"},
     {"ShadowFilter", Kind::Int, "0", 0, 1, "soft shadow maps (Vulkan)", "restart"},
     {"WeaponDepthFix", Kind::Int, "0", 0, 1, "fix: the depth of field leaves the first-person weapon sharp (PostFilterLOD 2)", "restart"},
     {"Gamepad", Kind::Int, "0", 0, 1, "SDL3 gamepad support", "restart"},
-    {"GamepadLookSpeedX", Kind::Int, "220", 1, 2000, "look speed in degrees per second", "live"},
-    {"GamepadLookSpeedY", Kind::Int, "130", 1, 2000, "look speed in degrees per second", "live"},
-    {"GamepadLookDeadzone", Kind::Int, "12", 0, 50, "right stick deadzone in percent", "live"},
-    {"GamepadLookCurve", Kind::Int, "20", 10, 100, "response exponent x 10", "live"},
-    {"GamepadMoveDeadzone", Kind::Int, "25", 0, 50, "left stick deadzone in percent", "live"},
-    {"GamepadRunThreshold", Kind::Int, "90", 50, 100, "left stick run threshold in percent", "live"},
-    {"GamepadAimSlow", Kind::Int, "40", 5, 100, "look speed while AIM is held in percent", "live"},
-    {"GamepadHoldTime", Kind::Int, "500", 100, 2000, "milliseconds a control is held for its Hold_ binding", "live"},
-    {"GamepadRumble", Kind::Int, "100", 0, 200, "rumble strength in percent", "live"},
-    {"GamepadGyro", Kind::Int, "0", 0, 1, "use the pad's gyro for looking", "live"},
-    {"GamepadGyroSensitivity", Kind::Int, "100", 0, 500, "gyro look speed in percent", "live"},
-    {"GamepadGyroInvertY", Kind::Int, "0", 0, 1, "invert the gyro's pitch", "live"},
-    {"GamepadGyroAimOnly", Kind::Int, "0", 0, 1, "gyro only while aiming", "live"},
-    {"GamepadRumbleProbe", Kind::Text, "", 0, 0, "test aid: comma-separated effect numbers", "live"},
-    {"GamepadRumbleRaw", Kind::Int, "0", 0, 1, "test aid: SDL rumble instead of the game's", "live"},
-    {"GamepadDemo", Kind::Int, "0", 0, 30, "test aid: virtual pad demo stage", "live"},
+    {"GamepadLookSpeedX", Kind::Int, "220", 1, 2000, "look speed in degrees per second", "restart"},
+    {"GamepadLookSpeedY", Kind::Int, "130", 1, 2000, "look speed in degrees per second", "restart"},
+    {"GamepadLookDeadzone", Kind::Int, "12", 0, 50, "right stick deadzone in percent", "restart"},
+    {"GamepadLookCurve", Kind::Int, "20", 10, 100, "response exponent x 10", "restart"},
+    {"GamepadMoveDeadzone", Kind::Int, "25", 0, 50, "left stick deadzone in percent", "restart"},
+    {"GamepadRunThreshold", Kind::Int, "90", 50, 100, "left stick run threshold in percent", "restart"},
+    {"GamepadAimSlow", Kind::Int, "40", 5, 100, "look speed while AIM is held in percent", "restart"},
+    {"GamepadHoldTime", Kind::Int, "500", 100, 2000, "milliseconds a control is held for its Hold_ binding", "restart"},
+    {"GamepadRumble", Kind::Int, "100", 0, 200, "rumble strength in percent", "restart"},
+    {"GamepadGyro", Kind::Int, "0", 0, 1, "use the pad's gyro for looking", "restart"},
+    {"GamepadGyroSensitivity", Kind::Int, "100", 0, 500, "gyro look speed in percent", "restart"},
+    {"GamepadGyroInvertY", Kind::Int, "0", 0, 1, "invert the gyro's pitch", "restart"},
+    {"GamepadGyroAimOnly", Kind::Int, "0", 0, 1, "gyro only while aiming", "restart"},
+    {"GamepadRumbleProbe", Kind::Text, "", 0, 0, "test aid: comma-separated effect numbers", "restart"},
+    {"GamepadRumbleRaw", Kind::Int, "0", 0, 1, "test aid: SDL rumble instead of the game's", "restart"},
+    {"GamepadDemo", Kind::Int, "0", 0, 30, "test aid: virtual pad demo stage", "restart"},
     {"Audio", Kind::Text, "", 0, 0, "OpenAL (DSOAL) or empty (original eax.dll)", "restart"},
     {"AudioLog", Kind::Int, "0", 0, 1, "DSOAL/OpenAL diagnostics", "restart"},
     {"AudioHRTF", Kind::Int, "0", 0, 1, "headphone 3D sound (OpenAL Soft's HRTF) with Audio=OpenAL", "restart"},
     {"SaveDir", Kind::Text, "", 0, 0, "save folder instead of <game>\\Save (absolute, relative to the game, or %ENV% path)", "restart"},
-    {"SaveBackups", Kind::Int, "0", 0, 1, "a slot's .blap and .1-.3 rotated to .bak1..3 before a save over it", "live"},
+    {"SaveBackups", Kind::Int, "0", 0, 1, "a slot's .blap and .1-.3 rotated to .bak1..3 before a save over it", "restart"},
     {"SaveMenuKeys", Kind::Int, "0", 0, 1, "F5 / F9 open the game's Save / Load window", "restart"},
-    {"OverlayStart", Kind::Int, "0", 0, 1, "test aid: open the settings overlay at the first present", "live"},
+    {"OverlayStart", Kind::Int, "0", 0, 1, "test aid: open the settings overlay at the first present", "restart"},
     {"DebugRenderSwitch", Kind::Int, "0", 0, 16, "test aid: render switches after start", "restart"},
     {"DebugRenderSwitchMode", Kind::Text, "", 0, 0, "test aid: WxH for DebugRenderSwitch", "restart"},
     {"VulkanDebug", Kind::Int, "0", 0, 1, "SDL GPU validation", "restart"},
     {"VulkanShaders", Kind::Int, "1", 0, 1, "offer the game's shaders (0: fixed function only)", "restart"},
-    {"VulkanTrace", Kind::Int, "-1", -1, 1000000, "log one frame's draws", "live"},
-    {"VulkanMenuDemo", Kind::Text, "", 0, 0, "test aid: virtual pad menu steps", "live"},
-    {"WidescreenTrace", Kind::Int, "0", 0, 1, "log every camera the view draws", "live"},
+    {"VulkanTrace", Kind::Int, "-1", -1, 1000000, "log one frame's draws", "restart"},
+    {"VulkanMenuDemo", Kind::Text, "", 0, 0, "test aid: virtual pad menu steps", "restart"},
+    {"WidescreenTrace", Kind::Int, "0", 0, 1, "log every camera the view draws", "restart"},
     {"CrashDump", Kind::Int, "1", 0, 1, "write ReContracts-*.dmp on an unhandled exception", "start"},
     {"CrashDialog", Kind::Int, "0", 0, 1, "also show a message box after writing a crash dump", "start"},
     {"SafeModeOnCrash", Kind::Int, "1", 0, 1, "start the next run in safe mode after a crash", "start"},
@@ -140,7 +140,12 @@ void RawText(const char* key, char* out, unsigned size) {
 int ParseInt(const char* text, int fallback) {
     if (!text || !*text) return fallback;
     char* end = nullptr;
-    long value = strtol(text, &end, 0);
+    // (decimal - a leading zero is not octal: 08 is 8 - and hexadecimal only with 0x)
+    const char* digits = text;
+    while (*digits == ' ' || *digits == '\t') ++digits;
+    bool hex = (digits[0] == '0' && (digits[1] == 'x' || digits[1] == 'X')) ||
+               ((digits[0] == '-' || digits[0] == '+') && digits[1] == '0' && (digits[2] == 'x' || digits[2] == 'X'));
+    long value = strtol(text, &end, hex ? 16 : 10);
     if (end == text) return fallback;
     return static_cast<int>(value);
 }
@@ -255,9 +260,15 @@ void CrashMarkerPath(char (&path)[MAX_PATH]) {
 
 // A dump from the previous run is a strong hint that the modern path (often the Vulkan driver) failed. One safe-mode
 // start makes recovery possible without editing the ini; the marker is removed so the following start is normal.
+// Only in the game: ReContractsSettings (the Steam start window) and ReContractsConfig read the same ini from the same
+// folder, and must leave the marker for the game's next start rather than take its safe mode for themselves.
 void CheckCrashMarker() {
     char marker[MAX_PATH];
     CrashMarkerPath(marker);
+    char program[MAX_PATH];
+    DWORD n = GetModuleFileNameA(nullptr, program, MAX_PATH);
+    const char* name = n ? strrchr(program, '\\') : nullptr;
+    if (!n || _stricmp(name ? name + 1 : program, "HitmanContracts.exe") != 0) return;
     if (GetFileAttributesA(marker) == INVALID_FILE_ATTRIBUTES) return;
     if (GetPrivateProfileIntA("ReContracts", "SafeModeOnCrash", 1, g_path) != 0) {
         g_safe = true;

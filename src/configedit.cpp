@@ -65,7 +65,9 @@ bool ConfigEditSet(const char* key, const char* value, char* error, unsigned siz
     char text[32];
     if (!strcmp(info->type, "int")) {
         char* end = nullptr;
-        long parsed = strtol(value, &end, 0);
+        // (decimal as the mod reads it - 08 is 8 - and hexadecimal only with 0x)
+        bool hex = value[0] == '0' && (value[1] == 'x' || value[1] == 'X');
+        long parsed = strtol(value, &end, hex ? 16 : 10);
         if (end == value) return Fail(error, size, "%s needs an integer", key);
         if (parsed < info->minimum) parsed = info->minimum;
         if (parsed > info->maximum) parsed = info->maximum;

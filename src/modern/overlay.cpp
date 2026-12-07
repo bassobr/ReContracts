@@ -149,13 +149,18 @@ bool Change(int delta) {
     if (!info) return false;
     if (!strcmp(info->type, "int")) {
         int value = ModernSetting(info->key, atoi(info->defaultText));
-        int step = 1;
-        if (!_stricmp(info->key, "MSAA")) {
-            static const int kSamples[] = {0, 2, 4, 8};
+        // (keys with a fixed set of values step through it: the nearest one at or below the current value, then on)
+        static const int kSamples[] = {0, 2, 4, 8}, kAnisotropy[] = {0, 2, 4, 8, 16}, kShadowMaps[] = {128, 256, 512, 1024, 2048};
+        const int* table = nullptr;
+        int count = 0;
+        if (!_stricmp(info->key, "MSAA")) table = kSamples, count = 4;
+        else if (!_stricmp(info->key, "Anisotropy")) table = kAnisotropy, count = 5;
+        else if (!_stricmp(info->key, "ShadowMapSize")) table = kShadowMaps, count = 5;
+        if (table) {
             int at = 0;
-            for (int i = 0; i < 4; ++i) if (kSamples[i] == value) at = i;
-            at = (at + delta + 4) % 4;
-            value = kSamples[at];
+            for (int i = 0; i < count; ++i) if (table[i] <= value) at = i;
+            at = (at + delta + count) % count;
+            value = table[at];
             char text[16];
             snprintf(text, sizeof text, "%d", value);
             if (WritePrivateProfileStringA("ReContracts", info->key, text, ConfigPath())) {
@@ -166,8 +171,7 @@ bool Change(int delta) {
             }
             return false;
         }
-        if (!_stricmp(info->key, "Anisotropy") || !_stricmp(info->key, "ShadowMapSize")) step = delta > 0 ? 2 : 1;
-        value = std::max(info->minimum, std::min(info->maximum, value + delta * step));
+        value = std::max(info->minimum, std::min(info->maximum, value + delta));
         char text[16];
         snprintf(text, sizeof text, "%d", value);
         if (WritePrivateProfileStringA("ReContracts", info->key, text, ConfigPath())) {

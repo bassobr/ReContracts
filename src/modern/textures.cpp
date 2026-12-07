@@ -11,6 +11,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <map>
 #include <vector>
 
 #define STB_IMAGE_IMPLEMENTATION
@@ -18,6 +19,7 @@
 
 namespace {
 size_t g_usedBytes = 0;
+std::map<const void*, size_t> g_recordBytes;  // (the override textures held by the game's records, for the budget)
 bool g_loggedDirectory = false;
 
 const char* BaseName(const char* name) {
@@ -168,6 +170,14 @@ bool ApplyTextureOverride(ZBitmap*, const char* name, RenderTexture* record, IDi
     record->offsetU = 1.0f / static_cast<float>(width);
     record->offsetV = 1.0f / static_cast<float>(height);
     g_usedBytes += estimate;
+    g_recordBytes[record] = estimate;  // (a record takes an override only while empty: Clear released the last one)
     Log("textures: override %s -> %s (%dx%d, %d mips, %zu MB)", name, path, width, height, levels, g_usedBytes >> 20);
     return true;
+}
+
+void TextureOverridesReleased(const void* first, const void* end) {
+    for (auto it = g_recordBytes.lower_bound(first); it != g_recordBytes.end() && it->first < end;) {
+        g_usedBytes -= it->second < g_usedBytes ? it->second : g_usedBytes;
+        it = g_recordBytes.erase(it);
+    }
 }

@@ -362,7 +362,8 @@ bool Device::Init(D3DPRESENT_PARAMETERS8* p) {
         MONITORINFO monitor{sizeof(monitor)};
         GetMonitorInfoA(ModernMonitor(m_window), &monitor);
         const RECT& r = monitor.rcMonitor;
-        SetWindowPos(m_window, HWND_TOPMOST, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOACTIVATE);
+        SetWindowPos(m_window, ModernTopmost() ? HWND_TOPMOST : HWND_NOTOPMOST, r.left, r.top, r.right - r.left,
+                     r.bottom - r.top, SWP_NOACTIVATE);
         RECT now{};
         GetClientRect(m_window, &now);
         Log("Vulkan: monitor %ld,%ld %ldx%ld, window client now %ldx%ld", r.left, r.top, r.right - r.left,
@@ -677,7 +678,8 @@ HRESULT Device::Clear(DWORD count, const D3DRECT* rects, DWORD flags, D3DCOLOR c
     }
     // Otherwise a quad over the target (pre-transformed, z as given), cut to each rectangle and the viewport.
     State saved = m_state;
-    DWORD shader = m_shader;
+    DWORD shader = m_shader, pixelShader = m_pixelShader;
+    m_pixelShader = 0;  // (the quad's colour is its diffuse, not what a game pixel shader still bound would make of it)
     uint32_t* rs = m_state.rs;
     bool depth = (flags & D3DCLEAR_ZBUFFER) != 0, stencilToo = (flags & D3DCLEAR_STENCIL) != 0;
     rs[RS_ZENABLE] = depth;
@@ -721,6 +723,7 @@ HRESULT Device::Clear(DWORD count, const D3DRECT* rects, DWORD flags, D3DCOLOR c
     }
     m_state = saved;
     m_shader = shader;
+    m_pixelShader = pixelShader;
     return D3D_OK;
 }
 
@@ -915,6 +918,9 @@ bool Device::StrideFits(uint32_t stride) const {
     return false;
 }
 
+// The bytes StreamFan streams for a fan of n vertices.
+static uint32_t FanBytes(uint8_t size, uint32_t n) { return 3 * (n - 2) * (size == 4 ? 4 : 2); }
+
 void Device::StreamFan(const void* indices, uint8_t size, uint32_t n, DrawCmd& d) {
     Core& core = GetCore();
     uint32_t count = 3 * (n - 2);
@@ -1028,6 +1034,7 @@ HRESULT Device::DrawPrimitive(D3DPRIMITIVETYPE type, UINT start, UINT count) {
     uint32_t first = start;
     g_traceVertex = v.shadow.size() >= (start + 1) * m_stride ? v.shadow.data() + start * m_stride : nullptr;
     if (v.Streamed()) {
+        if (type == D3DPT_TRIANGLEFAN) core.ReserveStream(n * m_stride + FanBytes(2, n));
         d.vertexOffset = core.Stream(v.shadow.data() + start * m_stride, n * m_stride);
         first = 0;
     } else {
@@ -1059,6 +1066,8 @@ HRESULT Device::DrawIndexedPrimitive(D3DPRIMITIVETYPE type, UINT minIndex, UINT 
     if (v.Streamed()) {
         uint32_t from = m_baseVertex + minIndex;
         if (static_cast<uint64_t>(from + vertices) * m_stride > v.size) return kInvalidCall;
+        core.ReserveStream(vertices * m_stride +
+                           (type == D3DPT_TRIANGLEFAN ? FanBytes(size, n) : ib.Streamed() ? n * size : 0));
         d.vertexOffset = core.Stream(v.shadow.data() + from * m_stride, vertices * m_stride);
         d.baseVertex = -static_cast<int32_t>(minIndex);
     } else {
@@ -1089,6 +1098,7 @@ HRESULT Device::DrawPrimitiveUP(D3DPRIMITIVETYPE type, UINT count, const void* v
     uint32_t n = VertexCount(type, count);
     if (!n || !vertices || !StrideFits(stride)) return D3D_OK;
     DrawCmd d{};
+    if (type == D3DPT_TRIANGLEFAN) GetCore().ReserveStream(n * stride + FanBytes(2, n));
     d.vertexOffset = GetCore().Stream(vertices, n * stride);
     g_traceVertex = static_cast<const uint8_t*>(vertices);
     if (type == D3DPT_TRIANGLEFAN) {
@@ -1108,6 +1118,7 @@ HRESULT Device::DrawIndexedPrimitiveUP(D3DPRIMITIVETYPE type, UINT minIndex, UIN
     Core& core = GetCore();
     uint8_t size = format == D3DFMT_INDEX32 ? 4 : 2;
     DrawCmd d{};
+    core.ReserveStream(vertexCount * stride + (type == D3DPT_TRIANGLEFAN ? FanBytes(size, n) : n * size));
     d.vertexOffset = core.Stream(static_cast<const uint8_t*>(vertices) + minIndex * stride, vertexCount * stride);
     d.baseVertex = -static_cast<int32_t>(minIndex);
     if (type == D3DPT_TRIANGLEFAN) {

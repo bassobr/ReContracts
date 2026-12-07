@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.0.0 (2026-12-07)
+
+The first stable release: the fixes of a code review of every source file, and releases built, checked and attested
+by GitHub Actions.
+
+- **Full screen in the right place:** with `WindowMode=fullscreen` and no `Monitor=N`, the window took the windowed
+  mode's position instead of the screen's corner, so the picture could sit shifted or partly on another monitor.
+- **`WindowTopmost` works:** it never changed anything (Windows ignores that style through SetWindowLong), and the
+  Vulkan renderer made every full-screen window topmost whatever the setting said.
+- **Safe mode after a crash:** `ReContractsSettings.exe` (the Steam start window) and `ReContractsConfig.exe` removed
+  the crash marker before the game could see it, so the next start ran the failing settings again instead of safe
+  mode. Only the game reads the marker now.
+- **Vulkan renderer, rare garbled geometry:** when the transfer buffer filled up between a draw's vertices and its
+  indices (most likely while a level loads), the draw's vertices were lost. A draw now reserves room for both.
+- **Vulkan renderer, partial clears:** a clear of part of the screen went through a game pixel shader that was still
+  bound, filling the area with texture colours instead of the clear colour.
+- **HD texture packs across levels:** `TextureOverrideBudgetMB` counted every override ever loaded, so after a few
+  levels every override was refused. The textures the game frees at a scene load now leave the count.
+- **F8 overlay:** `ShadowMapSize` and `Anisotropy` step through their valid values (128 ... 2048, 0 / 2 / 4 / 8 / 16);
+  shadow maps could not be made smaller there before. Settings the game reads at start are marked as needing a
+  restart - the overlay said several of them applied at once.
+- **`SaveDir` that cannot be created:** saves fall back to the user's local application data, then to the game's own
+  `Save` folder (before: a `Savegame` folder the game does not use, or the unusable path itself without
+  `LOCALAPPDATA`, as under some Proton prefixes).
+- **Integer settings are decimal:** `08` was read as 0 and `010` as 8; hexadecimal still works with `0x`.
+- **Releases:** built by GitHub Actions from the version tag, with `SHA256SUMS` of the release files and a build
+  provenance attestation (`gh attestation verify`); the package is now `ReContracts-v<version>-win32.zip`.
+
 ## 0.4.0-beta.1 (2026-12-07) - first public release
 
 The features as a mod DLL: `dinput8.dll` next to the unchanged `HitmanContracts.exe`. The game's own code runs

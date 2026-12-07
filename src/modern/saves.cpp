@@ -1,5 +1,5 @@
-// Savegame directory and backups. The game's ZSysFile builds <game>\Savegame\<slot>\savedata.bin; SaveDir and
-// SaveBackups only change where that root lies and keep the previous file before an overwrite.
+// Save folder and backups. The PC game keeps its saves in <game>\Save (sys vf70); SaveDir puts that folder elsewhere
+// (src/mod/save_hooks.cpp), SaveBackups keeps the previous files before an overwrite.
 #include "modern/saves.h"
 #include "modern/modern.h"
 #include "log.h"
@@ -47,25 +47,25 @@ void ModernSaveRoot(const char* gameDirectory, char* out, unsigned size) {
         if (Absolute(expanded)) snprintf(root, sizeof root, "%s", expanded);
         else snprintf(root, sizeof root, "%s%s", gameDirectory ? gameDirectory : "", expanded);
     } else {
-        snprintf(root, sizeof root, "%sSavegame", gameDirectory ? gameDirectory : "");
+        snprintf(root, sizeof root, "%sSave", gameDirectory ? gameDirectory : "");  // (the game's own: sys vf70)
     }
     WithTrailingSlash(root, sizeof root);
     static bool logged = false;
     if (!MakeDirectories(root)) {
-        // A read-only or missing parent: fall back to the user's local application data, then to the game's folder.
-        char local[MAX_PATH] = "";
+        // A read-only or missing parent: fall back to the user's local application data, then to the game's own save
+        // folder (<game>\Save) - never a folder the game cannot write.
+        char local[MAX_PATH] = "", fallback[260] = "";
         if (GetEnvironmentVariableA("LOCALAPPDATA", local, sizeof local)) {
-            char fallback[260];
             snprintf(fallback, sizeof fallback, "%s\\ReContracts\\Savegame", local);
             WithTrailingSlash(fallback, sizeof fallback);
-            if (MakeDirectories(fallback)) {
-                Log("saves: SaveDir \"%s\" not writable, using %s", configured, fallback);
-                snprintf(root, sizeof root, "%s", fallback);
-            } else {
-                snprintf(root, sizeof root, "%sSavegame", gameDirectory ? gameDirectory : "");
-                WithTrailingSlash(root, sizeof root);
-            }
+            if (!MakeDirectories(fallback)) fallback[0] = 0;
         }
+        if (!*fallback) {
+            snprintf(fallback, sizeof fallback, "%sSave", gameDirectory ? gameDirectory : "");
+            WithTrailingSlash(fallback, sizeof fallback);
+        }
+        Log("saves: SaveDir \"%s\" not writable, using %s", configured, fallback);
+        snprintf(root, sizeof root, "%s", fallback);
     }
     if (strlen(root) >= size) {
         Log("saves: path too long, truncating: %s", root);

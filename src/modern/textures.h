@@ -11,3 +11,5 @@ struct IDirect3DDevice8;
 bool TextureOverrideEnabled();
 // Tries to replace `record`'s texture; returns true when a file was loaded and uploaded.
 bool ApplyTextureOverride(ZBitmap* bitmap, const char* name, RenderTexture* record, IDirect3DDevice8* device);
+// D3DTextures::Clear released every record in [first, end) (a scene load, the end): their overrides leave the budget.
+void TextureOverridesReleased(const void* first, const void* end);

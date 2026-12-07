@@ -291,6 +291,9 @@ struct Core {
     // Room in the transfer buffer: a stream offset (16-aligned) or an upload offset; may replay the batch first.
     uint32_t Stream(const void* data, uint32_t size);
     uint8_t* StreamSpace(uint32_t size, uint32_t* offset);
+    // Room for one draw's streams together (its vertices, then its indices): the batch submitted first when they do
+    // not both fit, so that no overflow between them leaves the vertices behind in the batch before.
+    void ReserveStream(uint32_t size);
     uint8_t* UploadSpace(uint32_t size, uint32_t* offset);
     void Flush();          // replays the batch (submits nothing)
     void Submit(bool wait);
