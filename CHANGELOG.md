@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 (not released)
+## 1.0.1 (2026-12-07)
 
 - **Steam release:** checked against the Steam version of Hitman: Contracts (app 247430). It is a later build
   (December 2013) with all of the game's code at other addresses, so the mod stays off with it, as designed - the
